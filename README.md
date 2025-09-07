@@ -24,9 +24,53 @@ This is a **REST API built with Symfony Framework** that provides **user authent
 
 ## ⚙️ Installation & Setup
 
-### 🔹 1. Clone Repository
+### 🔹 1. Create New Project
 ```bash
-git clone <your_repo_url>
-cd <your_project_folder>
+symfony new job_stake
+cd job_stake
+composer require symfony/security-bundle
+composer require lexik/jwt-authentication-bundle
+composer require api
 ```
 
+### 🔹 2. Create User entity
+```bash
+php bin/console make:entity
+```
+### 🔹 3. Create & Run migration
+```bash
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+```
+
+### 🔹 4. Generate JWT security key
+```bash
+php bin/console lexik:jwt:generate-keypair
+```
+### 🔹 5. Clear Caches
+```bash
+php bin/console cache:clear
+```
+
+### 🔹 6. Run the server
+```bash
+symfony server:start
+```
+
+### 🔹 7. User routes
+|Method|Route|Description|
+| --- | --- | --- |
+| `POST` | /api/register.json | Register User |
+| `POST` | /api/login.json | Login User |
+
+### 🔹 8. Products Routes
+|Method|Route|Description|
+| --- | --- | --- |
+| `GET` | /api/products.json | To Fetch all products |
+| `GET` | /api/products/{id}.json | To Fetch any particular product |
+| `POST` | /api/products.json | Create Product |
+| `PUT` | /api/products.json | Update entry |
+| `PATCH` | /api/products.json | Update field |
+| `DELETE` | /api/products/{id} | Delete product |
+
+Make sure add JWT token in headers in format Bearer jwt_token
